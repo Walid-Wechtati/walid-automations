@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quotable — will AI quote your page?</title>
+<meta name="description" content="Paste your page HTML and see which passages an AI answer can quote, and what stops it. Free, offline, no account." />
+<style>
+  :root{
+    --ink:#12161d; --muted:#5c6572; --line:#e3e7ee; --bg:#f7f9fc; --card:#fff;
+    --good:#137a4b; --warn:#a15c00; --bad:#b02a2a; --accent:#1f5eff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 20px 80px}
+  header h1{font-size:28px;margin:0 0 6px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--muted)}
+  .badge{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:#e9efff;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:22px}
+  textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;background:#fcfdff;color:var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  button{font:inherit;font-weight:600;border:0;border-radius:9px;padding:11px 18px;cursor:pointer;background:var(--accent);color:#fff}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  button:hover{filter:brightness(.97)}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:26px;color:#fff;flex:none}
+  .verdict b{font-size:20px;display:block}
+  .verdict span{color:var(--muted);font-size:14px}
+  h2{font-size:17px;margin:28px 0 10px;letter-spacing:-.01em}
+  .check{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .check:last-child{border-bottom:0}
+  .check .name{font-weight:600;font-size:15px}
+  .check .fix{grid-column:1/-1;color:var(--muted);font-size:13.5px;margin:0}
+  .pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;height:fit-content;white-space:nowrap}
+  .g{background:#e4f5ec;color:var(--good)} .w{background:#fdf0dd;color:var(--warn)} .b{background:#fde8e8;color:var(--bad)}
+  .quote{border-left:3px solid var(--accent);background:#f7f9ff;padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-size:14.5px}
+  .quote small{display:block;color:var(--muted);margin-top:6px;font-size:12.5px}
+  pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;background:#0f1621;color:#dbe6f5;padding:14px;border-radius:10px;max-height:280px;overflow:auto}
+  .hidden{display:none}
+  footer{color:var(--muted);font-size:13px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">Free · runs offline · no account</div>
+    <h1>Quotable: will an AI answer quote your page?</h1>
+    <p>AI answers copy short, self-contained facts. Paste your page HTML below and see what is quotable, and what stops it.</p>
+  </header>
+
+  <div class="panel">
+    <label for="src" style="font-weight:600;font-size:14px">Page HTML (View Source → copy all) or a saved .html file</label>
+    <textarea id="src" placeholder="Paste the full HTML of one page here, or drop an .html file on this box..."></textarea>
+    <div class="row">
+      <button id="run">Check the page</button>
+      <button class="ghost" id="demo">Load an example</button>
+      <input type="file" id="file" accept=".html,.htm,text/html" class="hidden" />
+      <button class="ghost" id="pick">Choose a file</button>
+    </div>
+    <p class="hint">Nothing leaves your browser. No server, no API key, no tracking.</p>
+  </div>
+
+  <div id="out" class="hidden"></div>
+
+  <footer>
+    Quotable is free and open source. It reads one page and never fetches the web.
+    The paid version, which tracks if AI answers actually cite you over time, comes later.
+  </footer>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const src = $("src"), out = $("out");
+
+const DEMO = `<!DOCTYPE html><html><head>
+<title>Best CRM for a 5-person agency in 2026 | Acme</title>
+<meta name="description" content="A short look at tools we tried and what worked for us.">
+<script src="/app.js"><\/script>
+</head><body>
+<nav><a href="/">Home</a> <a href="/pricing">Pricing</a> <a href="/blog">Blog</a></nav>
+<div id="root"></div>
+<article>
+<h1>CRM tools we tried</h1>
+<p>We tried a lot of them. It was hard. They all felt similar after a while, so we picked one and moved on.</p>
+<p>Setup took 3 days for a 5-person team. We moved 1,240 contacts in March 2026, and two seats left in April.</p>
+<p>If you bill clients monthly, a per-seat price can grow faster than your revenue. Our bill went from $45 to $120 per month in six months.</p>
+</article>
+<footer>© 2026 Acme. All rights reserved. Privacy. Terms. Jobs.</footer>
+</body></html>`;
+
+// ---------- helpers ----------
+const STOP = new Set(["it","this","these","that","they","them","he","she","those","such","there","here","its","their"]);
+const PRONOUN_START = /^(it|this|these|those|that|they|them|he|she|such|there|both|the latter|the former)\b/i;
+const QUESTION_HEAD = /^(how|what|why|when|which|who|where|can|do|does|is|are|should|will)\b/i;
+
+function words(s){ return (s.match(/[\p{L}\p{N}'’.-]+/gu) || []).length; }
+function sentences(text){
+  return text.replace(/\s+/g," ").split(/(?<=[.!?])\s+(?=[A-Z0-9"“'(])/).map(s=>s.trim()).filter(s=>words(s)>=4);
+}
+function clamp(n,a,b){ return Math.max(a,Math.min(b,n)); }
+
+function analyze(html){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const title = (doc.title || "").trim();
+  const desc = (doc.querySelector('meta[name="description"]') || {}).content || "";
+
+  // what a crawler gets with no JavaScript
+  const bodyClone = doc.body ? doc.body.cloneNode(true) : doc.createElement("body");
+  bodyClone.querySelectorAll("script,style,noscript,template").forEach(n=>n.remove());
+  const fullText = (bodyClone.textContent || "").replace(/\s+/g," ").trim();
+
+  // boilerplate share
+  let boiler = "";
+  bodyClone.querySelectorAll("nav,header,footer,aside").forEach(n=>{ boiler += " " + (n.textContent||""); n.remove(); });
+  const mainText = (bodyClone.textContent || "").replace(/\s+/g," ").trim();
+  const boilerShare = words(fullText) ? clamp(words(boiler)/words(fullText),0,1) : 0;
+
+  const paras = [...bodyClone.querySelectorAll("p")].map(p=>(p.textContent||"").replace(/\s+/g," ").trim()).filter(p=>words(p)>=5);
+  const blocks = paras.length ? paras : mainText.split(/\n{2,}/).map(s=>s.trim()).filter(s=>words(s)>=5);
+  const heads = [...doc.querySelectorAll("h1,h2,h3")].map(h=>(h.textContent||"").replace(/\s+/g," ").trim()).filter(Boolean);
+  const jsonld = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(s=>s.textContent||"");
+  let ldTypes = [];
+  jsonld.forEach(t=>{ (t.match(/"@type"\s*:\s*"?([A-Za-z]+)"?/g)||[]).forEach(m=>ldTypes.push(m.split(":")[1].replace(/["\s]/g,""))); });
+  const ldText = jsonld.join(" ");
+
+  const sents = sentences(mainText);
+  const sentsFull = sentences(fullText);
+
+  // ---------- 1. crawler-visible text ----------
+  const mainWords = words(mainText);
+  let c1 = 0;
+  if (mainWords >= 500) c1 = 15; else if (mainWords >= 250) c1 = 12; else if (mainWords >= 120) c1 = 7; else if (mainWords >= 40) c1 = 3;
+  const jsOnly = /<div[^>]+id=["'](root|app|__next)["'][^>]*>\s*<\/div>/i.test(html) && mainWords < 150;
+
+  // ---------- 2. answer first ----------
+  const firstWords = sentsFull.slice(0,8).join(" ");
+  const firstPara = blocks[0] || "";
+  let c2 = 0;
+  if (firstPara && words(firstPara) <= 60 && words(firstPara) >= 12) c2 += 8;
+  if (heads.slice(0,6).some(h => QUESTION_HEAD.test(h))) c2 += 7;
+  c2 = clamp(c2,0,15);
+
+  // ---------- 3. quotable sentences ----------
+  const scored = sents.map(s=>{
+    const w = words(s);
+    let score = 0, why = [];
+    if (w >= 8 && w <= 32) score += 2; else if (w > 32) why.push("too long to quote");
+    if (!PRONOUN_START.test(s)) score += 2; else why.push("starts with a pronoun");
+    if (/\b\d/.test(s)) score += 1;
+    if (/[A-Z][a-z]+/.test(s.slice(0,40))) score += 1;
+    if (why.length === 0 && /[.!?]$/.test(s)) score += 1;
+    return {s,w,score,why};
+  }).filter(x=>x.w>=8);
+  const goodShare = scored.length ? scored.filter(x=>x.why.length===0).length/scored.length : 0;
+  const c3 = clamp(Math.round(goodShare*15),0,15);
+
+  // ---------- 4. citable facts ----------
+  const nums = (mainText.match(/\b\d[\d,.]*\s?(%|percent|days?|months?|years?|hours?|seats?|users?|clients?|USD|\$|€)?/gi)||[]).length;
+  const hasYear = /\b(20[2-3]\d)\b/.test(mainText);
+  const hasSource = /(according to|per |source:|study|report|survey|data from)/i.test(mainText);
+  let c4 = clamp(Math.min(nums,8)*1.5 + (hasYear?2:0) + (hasSource?1:0),0,15);
+
+  // ---------- 5. structure ----------
+  const listItems = bodyClone.querySelectorAll("li").length;
+  const tables = bodyClone.querySelectorAll("table").length;
+  const qHeads = heads.filter(h=>QUESTION_HEAD.test(h)).length;
+  const c5 = clamp((qHeads?4:0) + (listItems>=3?3:0) + (tables?3:0),0,10);
+
+  // ---------- 6. machine readable ----------
+  const wanted = ["FAQPage","Article","BlogPosting","Product","Organization","HowTo","Person","WebSite"];
+  const found = [...new Set(ldTypes.filter(t=>wanted.includes(t)))];
+  const hasAuthor = /"author"|rel=["']author["']/i.test(html);
+  const hasDate = /"datePublished"|"dateModified"|<time/i.test(html);
+  const c6 = clamp((jsonld.length?6:0) + Math.min(found.length,3)*2 + (hasAuthor?2:0) + (hasDate?1:0),0,15);
+
+  // ---------- 7. metadata ----------
+  const tl = title.length, dl = desc.length;
+  let c7 = 0;
+  if (tl>=20 && tl<=65) c7 += 3;
+  if (dl>=70 && dl<=165) c7 += 2;
+  if (!title) c7 = 0;
+
+  // ---------- 8. boilerplate ----------
+  const c8 = clamp(Math.round((1-boilerShare)*10),0,10);
+
+  const checks = [
+    {name:"Text a crawler can read without JavaScript", got:c1, max:15,
+     state: c1>=12?"g":c1>=6?"w":"b",
+     fix: jsOnly ? "Your content is built by JavaScript. Serve the same text in the HTML so an AI crawler can read it."
+        : c1>=12 ? "Good. Enough static text for a machine to understand the page."
+        : "Add more real text to the HTML. Shorter than 250 words, most tools treat the page as thin."},
+    {name:"Answer comes first", got:c2, max:15,
+     state:c2>=11?"g":c2>=6?"w":"b",
+     fix: c2>=11 ? "Good. A short direct answer and question headings are present."
+        : "Open with one 2 to 3 sentence answer under 60 words. Then add one H2 written as the question a buyer types."},
+    {name:"Passages an AI can quote alone", got:c3, max:15,
+     state:goodShare>=.6?"g":goodShare>=.35?"w":"b",
+     fix: goodShare>=.6 ? "Good. Most sentences make sense without the sentence before them."
+        : "Rewrite short sentences that start with it, this or they. Name the subject again so the sentence stands alone."},
+    {name:"Facts worth citing", got:c4, max:15,
+     state:c4>=10?"g":c4>=5?"w":"b",
+     fix: c4>=10 ? "Good. Numbers, dates and a stated source give an answer a reason to cite you."
+        : "Add numbers, a year and the source of each figure. Say who measured it and for what period."},
+    {name:"Structure: questions, lists, tables", got:c5, max:10,
+     state:c5>=7?"g":c5>=3?"w":"b",
+     fix: c5>=7 ? "Good. Lists and question headings break the page into quotable parts."
+        : "Add a 3 to 6 item list or one comparison table, and turn two headings into questions."},
+    {name:"Machine-readable facts (structured data)", got:c6, max:15,
+     state:c6>=11?"g":c6>=5?"w":"b",
+     fix: c6>=11 ? "Good. JSON-LD types and a date or author are present."
+        : "Add JSON-LD: Organization on the site, Article or Product on the page, FAQPage for question blocks. Include author and date."},
+    {name:"Title and description", got:c7, max:5,
+     state:c7===5?"g":c7>=3?"w":"b",
+     fix: c7===5 ? "Good lengths: title " + tl + " chars, description " + dl + " chars."
+        : "Write a title of 20 to 65 characters and a description of 70 to 165 characters that states the answer."},
+    {name:"Little boilerplate around the content", got:c8, max:10,
+     state:c8>=8?"g":c8>=5?"w":"b",
+     fix: c8>=8 ? "Good. Most text on the page is the actual content."
+        : "Trim menus and footer text, or move them to the edges. " + Math.round(boilerShare*100) + "% of the text is navigation and footer."}
+  ];
+
+  const total = checks.reduce((a,c)=>a+c.got,0);
+  const best = scored.filter(x=>x.why.length===0).sort((a,b)=>b.score-a.score||b.w-a.w).slice(0,4);
+  const weak = scored.filter(x=>x.why.length>0).slice(0,4);
+
+  return {total, checks, best, weak, heads:qHeads, mainWords, boilerShare, seen: mainText.slice(0,900)};
+}
+
+function band(t){
+  if (t>=80) return {label:"Ready to be quoted", color:"var(--good)", note:"An answer engine has what it needs to lift a sentence from this page."};
+  if (t>=55) return {label:"Partly quotable", color:"var(--warn)", note:"The page can be understood, but few passages stand alone well enough to quote."};
+  return {label:"Hard to quote", color:"var(--bad)", note:"An answer engine has little here it can reuse. Fix the sections marked red first."};
+}
+
+function esc(s){ return s.replace(/[&<>]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+function render(r){
+  const b = band(r.total);
+  out.className = "";
+  out.innerHTML = `
+    <div class="panel">
+      <div class="score">
+        <div class="ring" style="background:${b.color}">${r.total}</div>
+        <div class="verdict"><b>${b.label}</b><span>${b.note}</span></div>
+      </div>
+      <p class="hint">${r.mainWords} words of readable text · ${r.heads} question headings · ${Math.round(r.boilerShare*100)}% boilerplate</p>
+    </div>
+
+    <h2>What to fix, in order</h2>
+    <div class="panel">
+      ${r.checks.map(c=>`
+        <div class="check">
+          <div class="name">${esc(c.name)}</div>
+          <div class="pill ${c.state}">${c.got}/${c.max}</div>
+          <p class="fix">${esc(c.fix)}</p>
+        </div>`).join("")}
+    </div>
+
+    <h2>Best passages to quote</h2>
+    <div class="panel">
+      ${r.best.length ? r.best.map(x=>`<div class="quote">${esc(x.s)}<small>${x.w} words · stands alone</small></div>`).join("")
+        : `<p class="hint">No sentence on this page can stand alone yet.</p>`}
+    </div>
+
+    ${r.weak.length ? `<h2>Passages that break when copied</h2>
+    <div class="panel">
+      ${r.weak.map(x=>`<div class="quote" style="border-color:var(--bad);background:#fdf6f6">${esc(x.s)}<small>${x.why.join(" · ")}</small></div>`).join("")}
+    </div>` : ""}
+
+    <h2>What a crawler sees on this page</h2>
+    <div class="panel"><pre>${esc(r.seen)}…</pre></div>
+  `;
+  out.scrollIntoView({behavior:"smooth"});
+}
+
+function run(){
+  const html = src.value.trim();
+  if (!html){ src.focus(); return; }
+  render(analyze(html));
+}
+
+$("run").onclick = run;
+$("demo").onclick = () => { src.value = DEMO; run(); };
+$("pick").onclick = () => $("file").click();
+$("file").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => { src.value = rd.result; run(); };
+  rd.readAsText(f);
+};
+["dragover","dragenter"].forEach(ev=>src.addEventListener(ev,e=>e.preventDefault()));
+src.addEventListener("drop", e=>{
+  e.preventDefault();
+  const f = e.dataTransfer.files[0]; if (!f) return;
+  const rd = new FileReader(); rd.onload = ()=>{ src.value = rd.result; run(); }; rd.readAsText(f);
+});
+</script>
+</body>
+</html>

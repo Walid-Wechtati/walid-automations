@@ -1,0 +1,6 @@
+{
+  "name": "walid-automations",
+  "version": 2,
+  "cleanUrls": true,
+  "outputDirectory": "public"
+}

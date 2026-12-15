@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231f5f4e%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2723%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27700%27%20font-size%3D%2720%27%20fill%3D%27%23faf8f4%27%3EW%3C%2Ftext%3E%3C%2Fsvg%3E">
+<title>Automation · Plan — six questions, one clear plan</title>
+<meta name="description" content="A free tool by Walid Automations. Answer six questions and get a clear automation plan: steps, setup time and a price range.">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --ink:#14161a;
+    --ink-soft:#4a5059;
+    --ink-faint:#767d88;
+    --line:#e2e0d9;
+    --bg:#faf8f4;
+    --card:#ffffff;
+    --accent:#1f5f4e;
+    --accent-soft:#e8f1ed;
+    --warn:#8a4b1f;
+    --warn-soft:#fbf1e6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:66px}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-feature-settings:"kern" 1;
+  }
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 20px}
+
+  /* header */
+  .top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:10}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+  .brand{font-weight:650;letter-spacing:-.01em;font-size:17px}
+  .brand span{color:var(--accent)}
+  .head-right{display:flex;align-items:center;gap:8px}
+  .social{display:flex;gap:2px}
+  .social a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;color:var(--ink-faint)}
+  .social a:hover{color:var(--ink);background:#efece4}
+  .social svg{width:18px;height:18px;display:block;fill:currentColor}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+  .lang button{
+    border:0;background:none;font:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;
+    color:var(--ink-faint);padding:6px 12px;border-radius:999px;cursor:pointer
+  }
+  .lang button.active{background:var(--ink);color:#fff}
+
+  /* hero */
+  .hero{padding:56px 0 28px;max-width:720px}
+  .kicker{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:0 0 16px;font-size:clamp(30px,4.6vw,46px);line-height:1.08;letter-spacing:-.025em;font-weight:650}
+  .lede{margin:0;font-size:18px;color:var(--ink-soft);max-width:56ch}
+
+  /* layout */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:72px}
+  @media (max-width:880px){.grid{grid-template-columns:1fr}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  #resultCard{scroll-margin-top:66px}
+  .result{position:sticky;top:86px}
+  @media (max-width:880px){.result{position:static}}
+
+  /* form */
+  .q{padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0;margin-bottom:12px;padding-bottom:0}
+  .q-head{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+  .q-num{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:22px;height:22px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-size:12px;font-weight:700;transform:translateY(2px)
+  }
+  .q-label{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .q-help{margin:-4px 0 10px 32px;font-size:13px;color:var(--ink-faint)}
+  .q-body{margin-left:32px}
+  @media (max-width:520px){.q-body,.q-help{margin-left:0}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;display:inline-flex}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+  .chip span{
+    display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+    font-size:14px;color:var(--ink-soft);background:#fff;cursor:pointer;transition:border-color .12s,background .12s,color .12s;
+    user-select:none
+  }
+  .chip span:hover{border-color:#c8c4ba}
+  .chip input:checked + span{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chip input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+
+  select{
+    width:100%;appearance:none;font:inherit;font-size:14.5px;color:var(--ink);
+    padding:10px 34px 10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236a7079' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;cursor:pointer
+  }
+  select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+  .err{margin:0 0 4px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+  .err[hidden]{display:none}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;
+    font:inherit;font-size:15px;font-weight:600;padding:13px 18px;border-radius:10px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#000}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);width:auto;padding:9px 14px;font-size:13.5px}
+  .btn-ghost:hover{border-color:#c8c4ba}
+
+  /* result */
+  .empty{display:flex;flex-direction:column;gap:14px;align-items:flex-start;color:var(--ink-soft)}
+  .empty h2{margin:0;font-size:17px;color:var(--ink)}
+  .empty ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink-faint)}
+  .empty ol li{margin:4px 0}
+
+  .plan h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+  .plan .plan-sub{margin:0 0 20px;font-size:14px;color:var(--ink-faint)}
+  .block{padding:16px 0;border-top:1px solid var(--line)}
+  .block:first-of-type{border-top:0;padding-top:0}
+  .block h3{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)}
+  .block p{margin:0;font-size:14.5px;color:var(--ink-soft)}
+  .steps{margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:0 0 12px 30px;font-size:14.5px;color:var(--ink-soft)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center
+  }
+  .steps strong{color:var(--ink);font-weight:600}
+
+  .apps{display:flex;flex-direction:column;gap:7px;margin:0}
+  .apps div{font-size:14px;color:var(--ink-soft)}
+  .apps b{color:var(--ink);font-weight:600}
+  .apps span{color:var(--ink-faint)}
+
+  .risks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .risks li{position:relative;padding-left:16px;font-size:14px;color:var(--ink-soft)}
+  .risks li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:#c9a227}
+
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fact{border:1px solid var(--line);border-radius:10px;padding:12px}
+  .fact b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;margin-bottom:3px}
+  .fact i{font-style:normal;font-size:16px;font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .copied{margin:10px 0 0;font-size:13px;color:var(--accent);font-weight:600}
+  .copied[hidden]{display:none}
+  .note{margin:18px 0 0;font-size:12.5px;color:var(--ink-faint);line-height:1.5}
+
+  /* header nav */
+  .nav{display:flex;gap:18px}
+  .nav a{font-size:13.5px;color:var(--ink-soft);text-decoration:none}
+  .nav a:hover{color:var(--ink)}
+  @media (max-width:760px){.nav{display:none}}
+
+  /* sections */
+  .sections{padding:8px 0 28px}
+  .sec{padding:46px 0;border-top:1px solid var(--line);scroll-margin-top:66px}
+  .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .sec h2{margin:0 0 12px;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.02em;font-weight:650}
+  .sec-lede{margin:0 0 22px;font-size:16px;color:var(--ink-soft);max-width:62ch}
+
+  .flow{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .flow .step{
+    --tone:#2563eb;--tint:#e8f1fe;
+    border:1px solid #e7e6e1;border-radius:14px;background:#fff;
+    transition:background .15s ease,border-color .15s ease
+  }
+  .flow li:nth-child(1) .step{--tone:#2563eb;--tint:#e8f1fe}
+  .flow li:nth-child(2) .step{--tone:#17914a;--tint:#e6f6ea}
+  .flow li:nth-child(3) .step{--tone:#7047d6;--tint:#f0ebfe}
+  .flow li:nth-child(4) .step{--tone:#e27410;--tint:#fdf0e2}
+  .flow .step[open]{background:#f6f9ff;border-color:#c3d6fb}
+  .flow summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;
+    padding:10px 14px 10px 10px
+  }
+  .flow summary::-webkit-details-marker{display:none}
+  .flow .ico{
+    flex:0 0 auto;width:54px;height:54px;border-radius:13px;background:var(--tint);color:var(--tone);
+    display:flex;align-items:center;justify-content:center
+  }
+  .flow .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .flow .rule{flex:0 0 auto;width:1px;height:42px;background:#e7e6e1;margin:0 2px 0 0}
+  .flow .n{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+    background:var(--tone);color:#fff;font-size:13px;font-weight:700;
+    display:flex;align-items:center;justify-content:center
+  }
+  .flow .txt{flex:1 1 auto;min-width:0}
+  .flow .txt b{display:block;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+  .flow .chev{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--ink-faint);background:#fff
+  }
+  .flow .chev svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+  .flow .step[open] .chev svg{transform:rotate(180deg)}
+  .flow .step[open] .chev{border-color:var(--tone);color:var(--tone)}
+  .flow .step p{margin:0;padding:2px 18px 16px 48px;font-size:14.5px;color:var(--ink-soft)}
+  @media (max-width:520px){
+    .flow .ico{width:44px;height:44px;border-radius:11px}
+    .flow .ico svg{width:22px;height:22px}
+    .flow .n{width:27px;height:27px;font-size:12px}
+    .flow summary{gap:9px}
+    .flow .txt b{font-size:14.5px}
+  }
+
+  .foot{margin-top:10px;border-top:1px solid var(--line);padding:22px 0 34px;font-size:12.5px;color:var(--ink-faint)}
+  .foot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px}
+  .foot a{color:var(--ink-soft);text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot p{margin:0}
+
+  .ex{border:1px solid var(--line);border-radius:12px;background:#fff}
+  .ex summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:15px;font-weight:600}
+  .ex summary::-webkit-details-marker{display:none}
+  .ex summary::after{content:"+";float:right;color:var(--ink-faint);font-weight:400}
+  .ex[open] summary::after{content:"–"}
+  .ex-body{padding:4px 18px 20px;border-top:1px solid var(--line)}
+
+  .contact-card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:28px}
+  @media (max-width:560px){.contact-card{padding:20px}}
+  .price-line{margin:0 0 20px;font-size:15px;font-weight:600}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 22px}
+  @media (max-width:620px){.cols{grid-template-columns:1fr}}
+  .cols h3{margin:0 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)}
+  .cols ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+  .cols li{position:relative;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+  .cols li::before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .cols.no li::before{background:#c9c4b8}
+  .reply{margin:12px 0 0;font-size:13.5px;color:var(--ink-faint)}
+  .plan-cta{margin:14px 0 0;font-size:14.5px}
+  .plan-cta a{color:var(--accent);font-weight:600;text-decoration:none}
+  .plan-cta a:hover{text-decoration:underline}
+
+  /* ================= warm pastel theme ================= */
+  :root{
+    --ink:#26251f;
+    --ink-soft:#585345;
+    --ink-faint:#8b8474;
+    --line:#efe7d7;
+    --bg:#f7f1e5;
+    --card:#fffdf8;
+    --accent:#3f7f6c;
+    --accent-soft:#e3efe8;
+    --warn:#a35d2c;
+    --warn-soft:#fbeedd;
+    --radius:22px;
+    --mint:#dcece2;--mint-ink:#3d6a58;
+    --lav:#e6dff6;--lav-ink:#6b4fa5;
+    --peach:#f8e6c4;--peach-ink:#6b5223;
+    --shadow:0 10px 24px rgba(122,96,55,.09),0 2px 4px rgba(122,96,55,.05)
+  }
+  body{
+    background:
+      radial-gradient(900px 520px at 10% -10%,#fdf6e7 0%,rgba(253,246,231,0) 62%),
+      radial-gradient(760px 420px at 92% 6%,#f2eee1 0%,rgba(242,238,225,0) 58%),
+      var(--bg);
+    font-weight:500
+  }
+
+  /* header */
+  .top{background:rgba(250,245,234,.94);border-bottom:0;box-shadow:0 1px 0 rgba(122,96,55,.09)}
+  .top .wrap{min-height:74px}
+  .brand{font-size:26px;font-weight:800;letter-spacing:-.035em;color:#2b2a24}
+  .brand span{color:#3f7f6c}
+  .tool-name{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#3f7f6c}
+  .social{gap:10px}
+  .social a{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:0 3px 9px rgba(122,96,55,.16);color:#6b6455}
+  .social a[data-social="email"]{color:#e0654a}
+  .social a[data-social="linkedin"]{color:#3f7bbf}
+  .social a:hover{background:#fff;transform:translateY(-1px);box-shadow:0 5px 12px rgba(122,96,55,.2)}
+  .social a[data-social="email"]:hover{color:#e0654a}
+  .social a[data-social="linkedin"]:hover{color:#3f7bbf}
+  .social svg{width:21px;height:21px}
+  .lang{background:#e9dff8;border:0;padding:3px;gap:2px;box-shadow:inset 0 1px 2px rgba(96,64,150,.12)}
+  .lang button{font-size:15px;font-weight:800;letter-spacing:.02em;color:#7a5cab;padding:9px 20px}
+  .lang button.active{background:#3f8a72;color:#fff;box-shadow:0 2px 6px rgba(48,110,90,.3)}
+  @media (max-width:560px){
+    .brand{font-size:21px}
+    .social a{width:38px;height:38px;border-radius:12px}
+    .social svg{width:18px;height:18px}
+    .lang button{padding:8px 14px;font-size:14px}
+  }
+
+  /* hero */
+  .hero{padding:46px 0 26px}
+  .kicker{color:#a3743f;font-weight:800}
+  h1{font-weight:800;letter-spacing:-.03em}
+  .sec h2{font-weight:800}
+
+  /* cards */
+  .card{background:var(--card);border:0;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 22px}
+  #formCard{background:none;box-shadow:none;padding:0;border-radius:0}
+  #formCard .q{
+    background:var(--card);border:0;border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px 20px 22px;margin:0 0 16px
+  }
+  #formCard .q:last-of-type{padding-bottom:22px;margin-bottom:0;border:0}
+  .q-head{gap:12px;align-items:center;margin-bottom:12px}
+  .q-num{
+    width:32px;height:32px;font-size:15px;font-weight:800;color:#fff;transform:none;
+    background:linear-gradient(180deg,#f0aa80,#e08c60);box-shadow:0 3px 6px rgba(196,120,72,.3)
+  }
+  .q-label{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#2b2a24}
+  .q-help{margin:-6px 0 14px 44px;font-size:15px;font-weight:600;color:#948d7c}
+  .q-body{margin-left:0;margin-top:6px}
+
+  /* pills */
+  .chips{gap:10px}
+  .chip span{
+    padding:11px 20px;border:0;border-radius:999px;font-size:16px;font-weight:700;
+    background:var(--mint);color:var(--mint-ink);box-shadow:0 2px 0 rgba(122,96,55,.05)
+  }
+  .chip span:hover{border:0;filter:brightness(.985)}
+  .chip input:checked + span{background:#3f7f6c;color:#fff;box-shadow:0 3px 8px rgba(48,100,85,.3)}
+  .chip input:focus-visible + span{outline:2px solid #3f7f6c;outline-offset:2px}
+  #formCard .q:nth-of-type(2) .chip span{background:var(--lav);color:var(--lav-ink)}
+  #formCard .q:nth-of-type(2) .chip input:checked + span{background:#6b4fa5;color:#fff;box-shadow:0 3px 8px rgba(96,64,150,.28)}
+  #formCard .q:nth-of-type(2) .chip input:focus-visible + span{outline-color:#6b4fa5}
+
+  /* selects */
+  select{
+    padding:13px 44px 13px 18px;border:0;border-radius:15px;font-size:16.5px;font-weight:700;
+    background-color:var(--peach);color:var(--peach-ink);box-shadow:0 2px 0 rgba(122,96,55,.06);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236b5223' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position:right 18px center
+  }
+  #formCard .q select:focus-visible{outline:2px solid #c99b52;outline-offset:2px}
+  #formCard .q:nth-of-type(4) select,
+  #formCard .q:nth-of-type(6) select{
+    background-color:var(--lav);color:var(--lav-ink);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236b4fa5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+  }
+  #formCard .q:nth-of-type(4) select:focus-visible,
+  #formCard .q:nth-of-type(6) select:focus-visible{outline-color:#8a6cc0}
+
+  /* buttons */
+  .btn{border-radius:999px;font-weight:800}
+  .btn-primary{
+    background:#4a8f78;color:#fff;font-size:17px;padding:16px 24px;
+    box-shadow:0 8px 18px rgba(50,120,100,.26)
+  }
+  .btn-primary:hover{background:#3f7f6c}
+  #submitBtn{margin-top:4px;font-size:18px}
+  #submitBtn::after{content:"\2192";font-size:20px;line-height:1}
+  .btn-ghost{background:#fffdf8;border:1px solid #efe7d8;color:#585345;border-radius:999px;padding:10px 18px}
+  .btn-ghost:hover{border-color:#d9cfba}
+  .err{border-radius:14px;font-weight:600}
+
+  /* plan panel */
+  .block{border-top:1px solid #f2ebdc}
+  .steps li::before{background:var(--peach);color:var(--peach-ink);font-weight:800}
+  .fact{border:1px solid #f2ead9;border-radius:16px;background:#fffaf0}
+  .risks li::before{background:#e0a86a}
+  .copied{color:#3f7f6c}
+
+  /* sections */
+  .sec{border-top:1px solid rgba(122,96,55,.1)}
+  .eyebrow{color:#a3743f}
+  .sec-lede{color:var(--ink-soft)}
+  .flow .step,
+  .flow .step[open]{border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+  .flow .step[open]{box-shadow:0 12px 26px rgba(122,96,55,.13),0 2px 4px rgba(122,96,55,.06)}
+  .flow .n{background:linear-gradient(180deg,#f0aa80,#e08c60);box-shadow:0 2px 5px rgba(196,120,72,.3)}
+  .flow .rule{background:#f0e9da}
+  .ex{border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+  .ex-body{border-top:1px solid #f2ebdc}
+  .contact-card{border:0;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  .price-line{font-size:15.5px;font-weight:700;color:#2f5f50;background:#e8f2ec;border-radius:14px;padding:12px 16px;line-height:1.5}
+  .cols li::before{background:#3f7f6c}
+  .cols.no li::before{background:#d3c9b6}
+  .foot{border-top:1px solid rgba(122,96,55,.1)}
+
+  @media (max-width:560px){
+    .top .wrap{gap:8px;padding:0 14px;min-height:64px}
+    .head-right{gap:6px}
+    .brand{font-size:16px;white-space:nowrap}
+    .social{gap:6px}
+    .social a{width:34px;height:34px;border-radius:11px}
+    .social svg{width:17px;height:17px}
+    .lang button{padding:7px 11px;font-size:13px}
+    .q-label{font-size:17px}
+    .chip span{padding:10px 16px;font-size:15px}
+    .q-num{width:28px;height:28px;font-size:13.5px}
+    .card{padding:20px 16px}
+    #formCard .q{padding:18px 16px 20px}
+  }
+
+  @media (max-width:380px){
+    .top .wrap{padding:0 10px;gap:6px}
+    .brand{font-size:14px}
+    .social a{width:30px;height:30px;border-radius:10px}
+    .social svg{width:15px;height:15px}
+    .lang button{padding:6px 8px;font-size:12px}
+  }
+
+  @media print{
+    .top,.nav,.hero,#formCard,.empty,.actions,.note,.copied,.sections,.plan-cta{display:none !important}
+    body{background:#fff}
+    .grid{display:block;padding:0}
+    .card{border:0;padding:0}
+    .result{position:static}
+    .plan h2{font-size:20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Walid <span>Automations</span></div>
+    <nav class="nav">
+      <a href="#how" data-i18n="navHow"></a>
+      <a href="#contact" data-i18n="navContact"></a>
+    </nav>
+    <div class="head-right">
+      <div class="social">
+        <a href="#" data-social="email" aria-label="Email" title="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13zm2.3-.5L12 10.6 19.7 5H4.3zM20 6.9l-7.4 5.4a1 1 0 0 1-1.2 0L4 6.9v11.6c0 .28.22.5.5.5h15c.28 0 .5-.22.5-.5V6.9z"/></svg>
+        </a>
+        <a href="#" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM2 9h6v13H2V9zm7 0h5.75v1.78h.08c.8-1.44 2.75-2.06 4.22-2.06 4.5 0 5.33 2.9 5.33 6.67V22h-6v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.19 1.46-2.19 2.96V22H9V9z"/></svg>
+        </a>
+      </div>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="fr">FR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="tool-name">Automation · Plan</p>
+    <p class="kicker" data-i18n="kicker"></p>
+    <h1 data-i18n="h1"></h1>
+    <p class="lede" data-i18n="lede"></p>
+  </section>
+
+  <div class="grid">
+    <form class="card" id="formCard" novalidate>
+      <div id="questions"></div>
+      <p class="err" id="err" hidden></p>
+      <button class="btn btn-primary" type="submit" id="submitBtn"></button>
+    </form>
+
+    <section class="card result" id="resultCard" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2 data-i18n="emptyTitle"></h2>
+        <p data-i18n="emptyText"></p>
+        <ol id="emptySteps"></ol>
+      </div>
+      <div class="plan" id="plan" hidden></div>
+    </section>
+  </div>
+
+  <div class="sections" id="sections"></div>
+
+  <footer class="foot">
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <a href="cgv.html">Conditions générales de vente</a>
+    </nav>
+    <p>© 2026 Walid Automations · Automation · Plan</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- text ---------------- */
+  var T = {
+    en: {
+      navHow: "How it works",
+      navContact: "Contact",
+      buildIt: "Want me to build it?",
+      kicker: "Free plan · 2 minutes · No sign-up",
+      h1: "Turn one repeated task into a clear automation plan.",
+      lede: "Answer six questions. Get the steps, the tools, the setup time and a price range. Use it yourself, or send it to a builder.",
+      submit: "Build my plan",
+      errApps: "Choose at least one tool in question 2.",
+      emptyTitle: "Your plan appears here",
+      emptyText: "It takes six short answers. Nothing is saved and nothing is sent.",
+      emptySteps: ["Pick the task that repeats every week.", "Choose the tools you already pay for.", "Get the plan, then copy it or save it as a PDF."],
+      planTitle: "Your automation plan",
+      planSub: "Made for one repeated task. Check the details with your team before you build.",
+      rSummary: "Your situation",
+      rSteps: "The automation, step by step",
+      rApps: "Tools you need",
+      rTime: "Setup time",
+      rRisks: "Three things that can break",
+      rPrice: "Suggested price",
+      rDelivery: "Delivery",
+      copy: "Copy the plan",
+      print: "Print or save as PDF",
+      copied: "Plan copied. Paste it in your message.",
+      note: "The price is an estimate for a simple build, not a quote. The tool runs in your browser: no account, no data sent.",
+      days: function(n){ return n + (n === 1 ? " working day" : " working days"); },
+      hours: function(a, b){ return a + "–" + b + " hours of work"; },
+      weeks: ["less than once a week","1 to 5 times a week","6 to 20 times a week","21 to 100 times a week","more than 100 times a week"],
+      summaryIntro: function(b){ return "You run " + b + "."; },
+      summaryBody: function(tr, f){ return "It happens " + f + " (" + tr + "). Today a person handles it by hand. The plan below does it automatically and tells you when it runs."; }
+    },
+    fr: {
+      navHow: "Comment ça marche",
+      navContact: "Contact",
+      buildIt: "Vous voulez que je le construise ?",
+      kicker: "Plan gratuit · 2 minutes · Sans inscription",
+      h1: "Transformez une tâche répétitive en un plan d’automatisation clair.",
+      lede: "Répondez à six questions. Obtenez les étapes, les outils, le temps de mise en place et une fourchette de prix. Utilisez-le vous-même, ou envoyez-le à un prestataire.",
+      submit: "Créer mon plan",
+      errApps: "Choisissez au moins un outil à la question 2.",
+      emptyTitle: "Votre plan s’affiche ici",
+      emptyText: "Il faut six réponses courtes. Rien n’est enregistré et rien n’est envoyé.",
+      emptySteps: ["Choisissez la tâche qui revient chaque semaine.", "Sélectionnez les outils que vous payez déjà.", "Obtenez le plan, puis copiez-le ou gardez-le en PDF."],
+      planTitle: "Votre plan d’automatisation",
+      planSub: "Prévu pour une seule tâche répétitive. Vérifiez les détails avec votre équipe avant de construire.",
+      rSummary: "Votre situation",
+      rSteps: "L’automatisation, étape par étape",
+      rApps: "Outils nécessaires",
+      rTime: "Temps de mise en place",
+      rRisks: "Trois points de fragilité",
+      rPrice: "Prix indicatif",
+      rDelivery: "Délai",
+      copy: "Copier le plan",
+      print: "Imprimer ou enregistrer en PDF",
+      copied: "Plan copié. Collez-le dans votre message.",
+      note: "Le prix est une estimation pour une construction simple, pas un devis. L’outil fonctionne dans votre navigateur : pas de compte, aucune donnée envoyée.",
+      days: function(n){ return n + (n === 1 ? " jour ouvré" : " jours ouvrés"); },
+      hours: function(a, b){ return a + " à " + b + " heures de travail"; },
+      weeks: ["moins d’une fois par semaine","1 à 5 fois par semaine","6 à 20 fois par semaine","21 à 100 fois par semaine","plus de 100 fois par semaine"],
+      summaryIntro: function(b){ return "Votre activité : " + b + "."; },
+      summaryBody: function(tr, f){ return "Cela arrive " + f + " (" + tr + "). Aujourd’hui, quelqu’un le fait à la main. Le plan ci-dessous le fait automatiquement et vous prévient à chaque exécution."; }
+    }
+  };
+
+  /* ---------------- questions ---------------- */
+  var QUESTIONS = [
+    { id:"business", kind:"radio",
+      label:{en:"What kind of business do you run?", fr:"Quel est votre activité ?"},
+      options:[
+        {v:"ecommerce", en:"Online store", fr:"Boutique en ligne"},
+        {v:"agency", en:"Agency or consulting", fr:"Agence ou conseil"},
+        {v:"saas", en:"Software product", fr:"Produit logiciel"},
+        {v:"local", en:"Local service business", fr:"Entreprise de services locale"},
+        {v:"other", en:"Other small business", fr:"Autre petite entreprise"}
+      ]},
+    { id:"apps", kind:"checks",
+      label:{en:"Which tools do you use today?", fr:"Quels outils utilisez-vous aujourd’hui ?"},
+      help:{en:"Choose all that apply.", fr:"Choisissez tout ce qui s’applique."},
+      options:[
+        {v:"gmail", en:"Gmail", fr:"Gmail"},
+        {v:"sheets", en:"Google Sheets", fr:"Google Sheets"},
+        {v:"hubspot", en:"HubSpot", fr:"HubSpot"},
+        {v:"airtable", en:"Airtable", fr:"Airtable"},
+        {v:"shopify", en:"Shopify", fr:"Shopify"},
+        {v:"slack", en:"Slack", fr:"Slack"},
+        {v:"notion", en:"Notion", fr:"Notion"},
+        {v:"stripe", en:"Stripe", fr:"Stripe"},
+        {v:"calendar", en:"Google Calendar", fr:"Google Agenda"},
+        {v:"custom", en:"Custom tool or API", fr:"Outil sur mesure ou API"}
+      ]},
+    { id:"trigger", kind:"select",
+      label:{en:"What starts the process?", fr:"Qu’est-ce qui déclenche le processus ?"},
+      options:[
+        {v:"email", en:"A new email arrives", fr:"Un nouvel e-mail arrive"},
+        {v:"order", en:"A new order or payment", fr:"Une nouvelle commande ou un paiement"},
+        {v:"form", en:"A new form or website request", fr:"Une nouvelle demande via formulaire ou site"},
+        {v:"chat", en:"A new chat or social message", fr:"Un nouveau message (chat ou réseaux)"},
+        {v:"invoice", en:"A new invoice or document", fr:"Une nouvelle facture ou un document"},
+        {v:"schedule", en:"A fixed time each day or week", fr:"Une heure fixe chaque jour ou chaque semaine"}
+      ]},
+    { id:"result", kind:"select",
+      label:{en:"What should happen automatically?", fr:"Que doit-il se passer automatiquement ?"},
+      options:[
+        {v:"notify", en:"Tell my team", fr:"Prévenir l’équipe"},
+        {v:"log", en:"Save the data in a sheet or database", fr:"Enregistrer les données dans un tableur ou une base"},
+        {v:"crm", en:"Create or update a CRM record", fr:"Créer ou mettre à jour une fiche CRM"},
+        {v:"reply", en:"Send a reply to the customer", fr:"Envoyer une réponse au client"},
+        {v:"followup", en:"Create a follow-up task or reminder", fr:"Créer une tâche de suivi ou un rappel"}
+      ]},
+    { id:"freq", kind:"select",
+      label:{en:"How often does this happen?", fr:"Combien de fois cela arrive-t-il ?"},
+      options:[
+        {v:"0.5", en:"Less than once a week", fr:"Moins d’une fois par semaine"},
+        {v:"3", en:"1 to 5 times a week", fr:"1 à 5 fois par semaine"},
+        {v:"12", en:"6 to 20 times a week", fr:"6 à 20 fois par semaine"},
+        {v:"50", en:"21 to 100 times a week", fr:"21 à 100 fois par semaine"},
+        {v:"150", en:"More than 100 times a week", fr:"Plus de 100 fois par semaine"}
+      ]},
+    { id:"track", kind:"select",
+      label:{en:"How do you want to follow it?", fr:"Comment voulez-vous suivre l’exécution ?"},
+      options:[
+        {v:"notify", en:"Get a message when it runs", fr:"Message à chaque exécution"},
+        {v:"log", en:"Keep a log of every run", fr:"Garder un journal de chaque exécution"},
+        {v:"both", en:"Both", fr:"Les deux"}
+      ]}
+  ];
+
+  /* ---------------- helpers ---------------- */
+  var state = { lang:"en", business:"ecommerce", apps:[], trigger:"email", result:"notify", freq:"12", track:"notify", done:false };
+  var plan = null;
+
+  function L(obj){ return obj[state.lang]; }
+  function t(key){ return T[state.lang][key]; }
+
+  var BUSINESS = {
+    ecommerce:{en:"an online store", fr:"une boutique en ligne"},
+    agency:{en:"an agency or consultancy", fr:"une agence ou un cabinet de conseil"},
+    saas:{en:"a software product", fr:"un produit logiciel"},
+    local:{en:"a local service business", fr:"une entreprise de services locale"},
+    other:{en:"a small business", fr:"une petite entreprise"}
+  };
+
+  var APP_INFO = {
+    gmail:{name:"Gmail", why:{en:"reads and sends mail", fr:"lit et envoie les e-mails"}},
+    sheets:{name:"Google Sheets", why:{en:"stores each record as a row", fr:"stocke chaque enregistrement en ligne"}},
+    hubspot:{name:"HubSpot", why:{en:"holds the customer record", fr:"contient la fiche client"}},
+    airtable:{name:"Airtable", why:{en:"database for the records", fr:"base de données des enregistrements"}},
+    shopify:{name:"Shopify", why:{en:"source of orders and products", fr:"source des commandes et des produits"}},
+    slack:{name:"Slack", why:{en:"sends team messages", fr:"envoie les messages à l’équipe"}},
+    notion:{name:"Notion", why:{en:"tasks and notes", fr:"tâches et notes"}},
+    stripe:{name:"Stripe", why:{en:"payments and refunds", fr:"paiements et remboursements"}},
+    calendar:{name:"Google Calendar", why:{en:"appointments and reminders", fr:"rendez-vous et rappels"}},
+    custom:{name:"Your custom tool", why:{en:"sends and receives data by API", fr:"envoie et reçoit les données par API"}},
+    n8n:{name:"n8n", why:{en:"runs the steps in order and retries failed ones", fr:"exécute les étapes dans l’ordre et relance les échecs"}}
+  };
+
+  var TRIGGER = {
+    email:{
+      short:{en:"a new email", fr:"un nouvel e-mail"},
+      step:{en:"When a new email arrives, the workflow starts. Add an email trigger node in n8n and point it at the shared inbox.", fr:"À l’arrivée d’un nouvel e-mail, le workflow démarre. Ajoutez un nœud de déclenchement e-mail dans n8n et reliez-le à la boîte partagée."},
+      risk:{en:"Email parsing breaks when a sender changes the layout. Keep a rule that flags unusual emails for a person.", fr:"L’analyse des e-mails casse quand un expéditeur change sa mise en page. Gardez une règle qui signale les e-mails inhabituels à une personne."}
+    },
+    order:{
+      short:{en:"a new order", fr:"une nouvelle commande"},
+      step:{en:"When a new order is paid, the workflow starts. Use the webhook of the shop or the payment tool.", fr:"À chaque paiement d’une commande, le workflow démarre. Utilisez le webhook de la boutique ou de l’outil de paiement."},
+      risk:{en:"A webhook can arrive twice or not at all. Store the order number and ignore a duplicate.", fr:"Un webhook peut arriver deux fois ou pas du tout. Enregistrez le numéro de commande et ignorez les doublons."}
+    },
+    form:{
+      short:{en:"a new form request", fr:"une nouvelle demande de formulaire"},
+      step:{en:"When the form is sent, the workflow starts. Connect the form tool to n8n with a webhook.", fr:"À l’envoi du formulaire, le workflow démarre. Reliez l’outil de formulaire à n8n par un webhook."},
+      risk:{en:"Spam and empty fields will reach the workflow. Add one filter before the first action.", fr:"Le spam et les champs vides arriveront dans le workflow. Ajoutez un filtre avant la première action."}
+    },
+    chat:{
+      short:{en:"a new chat message", fr:"un nouveau message de chat"},
+      step:{en:"When a chat message arrives, the workflow starts. Read the message text and the contact name.", fr:"À l’arrivée d’un message, le workflow démarre. Lisez le texte du message et le nom du contact."},
+      risk:{en:"Conversations include personal data. Keep only the fields you need and set a delete period.", fr:"Les conversations contiennent des données personnelles. Gardez seulement les champs utiles et fixez une durée de suppression."}
+    },
+    invoice:{
+      short:{en:"a new invoice or document", fr:"une nouvelle facture ou un document"},
+      step:{en:"When a document lands in the inbox or folder, the workflow starts. Extract the supplier, the amount and the date.", fr:"Quand un document arrive dans la boîte ou le dossier, le workflow démarre. Extrayez le fournisseur, le montant et la date."},
+      risk:{en:"Scanned documents are read badly. Add a check for the total amount before you save the record.", fr:"Les documents scannés sont mal lus. Ajoutez un contrôle du montant total avant d’enregistrer la fiche."}
+    },
+    schedule:{
+      short:{en:"the scheduled check", fr:"le contrôle planifié"},
+      step:{en:"On the fixed schedule, the workflow starts. Run it once a day at a quiet hour, not every minute.", fr:"Selon le planning fixe, le workflow démarre. Lancez-le une fois par jour à une heure creuse, pas chaque minute."},
+      risk:{en:"A schedule that overlaps the previous run creates double work. Set a lock so only one run is active.", fr:"Un planning qui chevauche l’exécution précédente crée du travail en double. Posez un verrou pour qu’une seule exécution soit active."}
+    }
+  };
+
+  var RESULT = {
+    notify:{
+      step:{en:"Send the useful fields to the team in one short message.", fr:"Envoyez les champs utiles à l’équipe dans un seul message court."},
+      app:"slack"
+    },
+    log:{
+      step:{en:"Add one row per event with the date, the contact and the status.", fr:"Ajoutez une ligne par événement avec la date, le contact et le statut."},
+      app:"sheets"
+    },
+    crm:{
+      step:{en:"Find the contact, then create or update the record with the new information.", fr:"Cherchez le contact, puis créez ou mettez à jour la fiche avec les nouvelles informations."},
+      app:"hubspot"
+    },
+    reply:{
+      step:{en:"Send a short reply from the shared inbox and save a copy of the text.", fr:"Envoyez une réponse courte depuis la boîte partagée et gardez une copie du texte."},
+      app:"gmail"
+    },
+    followup:{
+      step:{en:"Create a task with a due date, the owner and a link to the source.", fr:"Créez une tâche avec une échéance, un responsable et un lien vers la source."},
+      app:"notion"
+    }
+  };
+
+  /* ---------------- page sections ---------------- */
+  var STEP_ICONS = [
+    '<svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 7.2 12 12.8l8.8-5.6"/><path d="M14.8 17.4l5.9-3.3-2.4 5.9z"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.8 11.5h5"/><path d="M8.8 15h3"/><path d="M14 19.2l1.6 1.5 3.2-3.6"/></svg>',
+    '<svg viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/><path d="M10.2 8.2 8.4 10l1.8 1.8"/><path d="M13.8 8.2 15.6 10l-1.8 1.8"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M12 2.6c2.6 2 4 4.9 4 8.1 0 2.2-.8 4.2-2 5.9h-4c-1.2-1.7-2-3.7-2-5.9 0-3.2 1.4-6.1 4-8.1z"/><circle cx="12" cy="8.8" r="1.6"/><path d="M8 13.4 5.6 16l.5 3.1 2-2.1"/><path d="M16 13.4 18.4 16l-.5 3.1-2-2.1"/><path d="M10.6 18.6c.3 1.4.9 2.5 1.4 2.9.5-.4 1.1-1.5 1.4-2.9"/></svg>'
+  ];
+
+  var EXTRA = {
+    how: {
+      eyebrow:{en:"How it works", fr:"Comment ça marche"},
+      title:{en:"From the plan to a working automation.", fr:"Du plan à une automatisation qui tourne."},
+      lede:{en:"Four steps. Your tools and your data stay yours.", fr:"Quatre étapes. Vos outils et vos données restent à vous."},
+      steps:[
+        {t:{en:"You send the plan", fr:"Vous m’envoyez le plan"},
+         d:{en:"Copy the plan and send it by email. Add one line about the task.", fr:"Copiez le plan et envoyez-le par e-mail. Ajoutez une ligne sur la tâche."}},
+        {t:{en:"I check and quote", fr:"Je vérifie et je chiffre"},
+         d:{en:"I read the plan, confirm the price and give you a delivery date. You pay nothing before you agree.", fr:"Je lis le plan, je confirme le prix et je donne une date. Rien à payer avant votre accord."}},
+        {t:{en:"I build and test", fr:"Je construis et je teste"},
+         d:{en:"I build it on your tools and test it with real orders, emails or forms you already have.", fr:"Je construis sur vos outils et je teste avec de vrais exemples : commandes, e-mails ou formulaires que vous avez déjà."}},
+        {t:{en:"You take it over", fr:"Vous prenez la main"},
+         d:{en:"One short call to explain how it runs. The automation is yours. I fix bugs free for 14 days.", fr:"Un appel court pour expliquer le fonctionnement. L’automatisation vous appartient. Je corrige les bugs gratuitement pendant 14 jours."}}
+      ]
+    },
+    example: {
+      eyebrow:{en:"Example", fr:"Exemple"},
+      title:{en:"A finished plan, start to end.", fr:"Un plan terminé, du début à la fin."},
+      lede:{en:"An online store. Every paid order is saved in a sheet and the team gets a message. This is a demo store, not a real client.", fr:"Une boutique en ligne. Chaque commande payée est enregistrée dans un tableur et l’équipe reçoit un message. C’est une boutique de démonstration, pas un vrai client."},
+      open:{en:"See the full example plan", fr:"Voir l’exemple complet"},
+      summary:{en:"You run an online store. A new order or payment arrives 6 to 20 times a week. Today a person copies each order into a sheet. The plan below does it automatically and tells the team each time it runs.", fr:"Votre activité : une boutique en ligne. Une nouvelle commande ou un paiement arrive 6 à 20 fois par semaine. Aujourd’hui, quelqu’un copie chaque commande dans un tableur. Le plan ci-dessous le fait automatiquement et prévient l’équipe à chaque exécution."},
+      stepsLabel:{en:"The automation, step by step", fr:"L’automatisation, étape par étape"},
+      steps:[
+        {t:{en:"Trigger", fr:"Déclenchement"},
+         d:{en:"When an order is paid, the workflow starts. Use the webhook of the shop.", fr:"Au paiement d’une commande, le workflow démarre. Utilisez le webhook de la boutique."}},
+        {t:{en:"Clean the data", fr:"Nettoyer les données"},
+         d:{en:"Keep the order number, the customer, the total and the items. Ignore test orders.", fr:"Gardez le numéro de commande, le client, le total et les articles. Ignorez les commandes de test."}},
+        {t:{en:"Do the work", fr:"Faire le travail"},
+         d:{en:"Add one row in Google Sheets with the date, the order number, the customer and the total.", fr:"Ajoutez une ligne dans Google Sheets avec la date, le numéro de commande, le client et le total."}},
+        {t:{en:"Report", fr:"Suivi"},
+         d:{en:"Send a short message in Slack with the order number and the total.", fr:"Envoyez un message court dans Slack avec le numéro de commande et le total."}},
+        {t:{en:"Handle errors", fr:"Gérer les erreurs"},
+         d:{en:"Retry twice. If it still fails, send the error to a person and stop.", fr:"Relancez deux fois. En cas d’échec, envoyez l’erreur à une personne et arrêtez."}}
+      ],
+      timeLabel:{en:"Setup time", fr:"Temps de mise en place"},
+      time:{en:"8–10 hours of work", fr:"8 à 10 heures de travail"},
+      deliveryLabel:{en:"Delivery", fr:"Délai"},
+      delivery:{en:"3 working days", fr:"3 jours ouvrés"},
+      priceLabel:{en:"Price", fr:"Prix"},
+      price:{en:"€300 – €400", fr:"300 € – 400 €"},
+      note:{en:"Example for a demo store. Your own plan above uses your answers.", fr:"Exemple pour une boutique de démonstration. Votre propre plan ci-dessus utilise vos réponses."}
+    },
+    about: {
+      eyebrow:{en:"Who I am", fr:"Qui je suis"},
+      p1:{en:"I build automations for small and medium companies. I work alone, so you talk to me directly, from the first email to the handover call.", fr:"Je construis des automatisations pour les petites et moyennes entreprises. Je travaille seul : vous parlez directement à moi, du premier e-mail à l’appel de livraison."},
+      p2:{en:"I work in French and English. I can sign a confidentiality agreement (NDA) on request. Your data stays in your tools: I keep no copy.", fr:"Je travaille en français et en anglais. Je peux signer un accord de confidentialité (NDA) sur demande. Vos données restent dans vos outils : je n’en garde pas de copie."},
+      p3:{en:"Recent result: an online store went from 6 hours a week of manual order entry to 15 minutes.", fr:"Résultat récent : une boutique en ligne est passée de 6 heures par semaine de saisie manuelle à 15 minutes."}
+    },
+    contact: {
+      eyebrow:{en:"Work with me", fr:"Travailler avec moi"},
+      title:{en:"Send me your plan. I will build it.", fr:"Envoyez-moi votre plan. Je le construis."},
+      lede:{en:"I read the plan, check the details with you, then give a fixed price and a date before any work starts.", fr:"Je lis le plan, je vérifie les détails avec vous, puis je donne un prix fixe et une date avant tout travail."},
+      price:{en:"From €200. Most simple automations cost €250 to €400. Payment: 50% to start, 50% at delivery.", fr:"À partir de 200 €. La plupart des automatisations simples coûtent entre 250 € et 400 €. Paiement : 50 % au départ, 50 % à la livraison."},
+      includedTitle:{en:"What you get", fr:"Ce que vous recevez"},
+      included:[
+        {en:"The automation built and tested on your tools.", fr:"L’automatisation construite et testée sur vos outils."},
+        {en:"A 30-minute call and a short written guide.", fr:"Un appel de 30 minutes et un guide écrit court."},
+        {en:"14 days of free bug fixes after delivery.", fr:"14 jours de corrections gratuites après la livraison."}
+      ],
+      notTitle:{en:"What is not included", fr:"Ce qui n’est pas inclus"},
+      notIncluded:[
+        {en:"Tool subscriptions. You pay them directly.", fr:"Les abonnements des outils. Vous les payez directement."},
+        {en:"New features after the 14 days. Quoted separately.", fr:"De nouvelles fonctions après les 14 jours. Devis séparé."}
+      ],
+      cta:{en:"Send me your plan", fr:"Envoyez-moi votre plan"},
+      subject:{en:"My automation plan", fr:"Mon plan d’automatisation"},
+      reply:{en:"I reply in one working day. Email: walid.infowork@gmail.com", fr:"Je réponds en un jour ouvré. E-mail : walid.infowork@gmail.com"}
+    }
+  };
+
+  function addApp(list, id){ if(id && !list.some(function(a){return a.id === id;})) list.push({id:id}); }
+
+  /* ---------------- plan builder ---------------- */
+  function buildPlan(){
+    var lang = state.lang, T_ = T[lang];
+    var apps = [{id:"n8n"}];
+    state.apps.forEach(function(a){ addApp(apps, a); });
+
+    var resApp = RESULT[state.result].app;
+    addApp(apps, resApp);
+
+    var chatApp = state.apps.indexOf("slack") >= 0 ? "slack" : "gmail";
+    if(state.result === "notify") addApp(apps, "slack");
+
+    var trackApp = state.apps.indexOf("sheets") >= 0 ? "sheets"
+                 : state.apps.indexOf("airtable") >= 0 ? "airtable"
+                 : "sheets";
+    if(state.track === "log" || state.track === "both") addApp(apps, trackApp);
+
+    var steps = [];
+
+    steps.push({
+      title: lang === "en" ? "Trigger" : "Déclenchement",
+      text: L(TRIGGER[state.trigger].step)
+    });
+
+    steps.push({
+      title: lang === "en" ? "Clean the data" : "Nettoyer les données",
+      text: lang === "en"
+        ? "Keep only the fields you need. Remove empty entries and duplicates before the first action."
+        : "Gardez seulement les champs utiles. Supprimez les entrées vides et les doublons avant la première action."
+    });
+
+    steps.push({
+      title: lang === "en" ? "Do the work" : "Faire le travail",
+      text: L(RESULT[state.result].step)
+    });
+
+    var trackText;
+    if(state.track === "notify"){
+      trackText = lang === "en"
+        ? "Send a short status message after each run: success or failure, with the event id."
+        : "Envoyez un message de statut après chaque exécution : succès ou échec, avec l’identifiant de l’événement.";
+    } else if(state.track === "log"){
+      trackText = lang === "en"
+        ? "Write one line per run in a log sheet: time, status, error text."
+        : "Écrivez une ligne par exécution dans un journal : heure, statut, texte de l’erreur.";
+    } else {
+      trackText = lang === "en"
+        ? "Send a short status message, and write one line per run in a log sheet."
+        : "Envoyez un message de statut, et écrivez une ligne par exécution dans un journal.";
+    }
+    steps.push({ title: lang === "en" ? "Report" : "Suivi", text: trackText });
+
+    steps.push({
+      title: lang === "en" ? "Handle errors" : "Gérer les erreurs",
+      text: lang === "en"
+        ? "Retry twice with a short pause. If it still fails, send the error to a person and stop."
+        : "Relancez deux fois avec une courte pause. En cas d’échec, envoyez l’erreur à une personne et arrêtez."
+    });
+
+    var freq = parseFloat(state.freq);
+    var risks = [];
+    if(freq >= 21){
+      risks.push(lang === "en"
+        ? "High volume hits the rate limit of the tool. Batch the work and add a pause between calls."
+        : "Un gros volume atteint la limite de l’outil. Regroupez le travail et ajoutez une pause entre les appels.");
+    } else {
+      risks.push(lang === "en"
+        ? "Missing fields stop the run. Mark the required fields and skip the event when one is empty."
+        : "Un champ manquant bloque l’exécution. Marquez les champs obligatoires et ignorez l’événement s’il en manque un.");
+    }
+    risks.push(L(TRIGGER[state.trigger].risk));
+    risks.push(lang === "en"
+      ? "An app changes its rules and the connection stops. Check the run once a month."
+      : "Un outil change ses règles et la connexion s’arrête. Vérifiez l’exécution une fois par mois.");
+
+    var price = 300;
+    price += Math.max(0, apps.length - 2) * 75;
+    if(freq >= 21) price += 150;
+    if(freq >= 101) price += 250;
+    if(state.result === "crm") price += 100;
+    price = Math.round(price / 50) * 50;
+    var low = Math.round(price * 0.85 / 50) * 50;
+    var high = Math.round(price * 1.15 / 50) * 50;
+
+    var days = apps.length <= 3 ? 2 : apps.length <= 5 ? 3 : 4;
+    var hLow = 4 + apps.length * 2;
+    var hHigh = hLow + 4;
+
+    var weekIndex = freq < 1 ? 0 : freq <= 5 ? 1 : freq <= 20 ? 2 : freq <= 100 ? 3 : 4;
+
+    return {
+      title: T_.planTitle,
+      sub: T_.planSub,
+      summary: T_.summaryIntro(L(BUSINESS[state.business])) + " " +
+               T_.summaryBody(L(TRIGGER[state.trigger].short), T_.weeks[weekIndex]),
+      steps: steps,
+      apps: apps.map(function(a){ return { name: APP_INFO[a.id].name, why: L(APP_INFO[a.id].why) }; }),
+      time: T_.hours(hLow, hHigh),
+      risks: risks,
+      price: "€" + low + " – €" + high,
+      delivery: T_.days(days),
+      labels: {
+        summary: T_.rSummary, steps: T_.rSteps, apps: T_.rApps, time: T_.rTime,
+        risks: T_.rRisks, price: T_.rPrice, delivery: T_.rDelivery,
+        copy: T_.copy, print: T_.print, copied: T_.copied, note: T_.note
+      }
+    };
+  }
+
+  /* ---------------- render ---------------- */
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c]; }); }
+
+  function renderStatic(){
+    document.documentElement.lang = state.lang;
+    document.title = state.lang === "en"
+      ? "Automation · Plan — six questions, one clear plan"
+      : "Automation · Plan — six questions, un plan clair";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    document.getElementById("submitBtn").textContent = t("submit");
+    document.getElementById("err").textContent = t("errApps");
+    document.getElementById("emptySteps").innerHTML = t("emptySteps")
+      .map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("");
+    document.querySelectorAll(".lang button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-lang") === state.lang);
+    });
+    renderExtra();
+  }
+
+  function renderExtra(){
+    var E = EXTRA;
+    function L2(o){ return esc(L(o)); }
+
+    var chev = '<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
+    var flow = E.how.steps.map(function(s, i){
+      return '<li><details class="step"' + (i === 0 ? ' open' : '') + '>' +
+        '<summary><span class="ico" aria-hidden="true">' + STEP_ICONS[i] + '</span>' +
+        '<span class="rule" aria-hidden="true"></span>' +
+        '<span class="n">' + (i + 1) + '</span>' +
+        '<span class="txt"><b>' + L2(s.t) + '</b></span>' + chev +
+        '</summary><p>' + L2(s.d) + '</p></details></li>';
+    }).join("");
+
+    var exSteps = E.example.steps.map(function(s){
+      return '<li><strong>' + L2(s.t) + '.</strong> ' + L2(s.d) + '</li>';
+    }).join("");
+
+    var inc = E.contact.included.map(function(o){ return '<li>' + L2(o) + '</li>'; }).join("");
+    var exc = E.contact.notIncluded.map(function(o){ return '<li>' + L2(o) + '</li>'; }).join("");
+    var mailto = "mailto:walid.infowork@gmail.com?subject=" + encodeURIComponent(L(E.contact.subject));
+
+    document.getElementById("sections").innerHTML =
+      '<section class="sec" id="how">' +
+        '<p class="eyebrow">' + L2(E.how.eyebrow) + '</p>' +
+        '<h2>' + L2(E.how.title) + '</h2>' +
+        '<p class="sec-lede">' + L2(E.how.lede) + '</p>' +
+        '<ol class="flow">' + flow + '</ol>' +
+      '</section>' +
+
+      '<section class="sec" id="example">' +
+        '<p class="eyebrow">' + L2(E.example.eyebrow) + '</p>' +
+        '<h2>' + L2(E.example.title) + '</h2>' +
+        '<p class="sec-lede">' + L2(E.example.lede) + '</p>' +
+        '<details class="ex"><summary>' + L2(E.example.open) + '</summary>' +
+          '<div class="ex-body">' +
+            '<div class="block"><p>' + L2(E.example.summary) + '</p></div>' +
+            '<div class="block"><h3>' + L2(E.example.stepsLabel) + '</h3><ol class="steps">' + exSteps + '</ol></div>' +
+            '<div class="block"><div class="facts">' +
+              '<div class="fact"><b>' + L2(E.example.timeLabel) + '</b><i>' + L2(E.example.time) + '</i></div>' +
+              '<div class="fact"><b>' + L2(E.example.deliveryLabel) + '</b><i>' + L2(E.example.delivery) + '</i></div>' +
+              '<div class="fact" style="grid-column:1/-1"><b>' + L2(E.example.priceLabel) + '</b><i>' + L2(E.example.price) + '</i></div>' +
+            '</div></div>' +
+            '<p class="note">' + L2(E.example.note) + '</p>' +
+          '</div>' +
+        '</details>' +
+      '</section>' +
+
+      '<section class="sec" id="about">' +
+        '<p class="eyebrow">' + L2(E.about.eyebrow) + '</p>' +
+        '<h2>Walid Ouechtati</h2>' +
+        '<p class="sec-lede">' + L2(E.about.p1) + '</p>' +
+        '<p class="sec-lede">' + L2(E.about.p2) + '</p>' +
+        '<p class="sec-lede">' + L2(E.about.p3) + '</p>' +
+      '</section>' +
+
+      '<section class="sec" id="contact">' +
+        '<div class="contact-card">' +
+          '<p class="eyebrow">' + L2(E.contact.eyebrow) + '</p>' +
+          '<h2>' + L2(E.contact.title) + '</h2>' +
+          '<p class="sec-lede">' + L2(E.contact.lede) + '</p>' +
+          '<p class="price-line">' + L2(E.contact.price) + '</p>' +
+          '<div class="cols">' +
+            '<div><h3>' + L2(E.contact.includedTitle) + '</h3><ul>' + inc + '</ul></div>' +
+            '<div class="no"><h3>' + L2(E.contact.notTitle) + '</h3><ul>' + exc + '</ul></div>' +
+          '</div>' +
+          '<a class="btn btn-primary" href="' + mailto + '">' + L2(E.contact.cta) + '</a>' +
+          '<p class="reply">' + L2(E.contact.reply) + '</p>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function renderForm(){
+    var host = document.getElementById("questions");
+    host.innerHTML = QUESTIONS.map(function(q, i){
+      var head = '<div class="q-head"><span class="q-num">' + (i + 1) + '</span>' +
+                 '<p class="q-label">' + esc(L(q.label)) + '</p></div>';
+      var help = q.help ? '<p class="q-help">' + esc(L(q.help)) + '</p>' : "";
+      var body = "";
+
+      if(q.kind === "radio"){
+        body = '<div class="chips">' + q.options.map(function(o){
+          var checked = state[q.id] === o.v ? " checked" : "";
+          return '<label class="chip"><input type="radio" name="' + q.id + '" value="' + o.v + '"' + checked + '>' +
+                 '<span>' + esc(L(o)) + '</span></label>';
+        }).join("") + '</div>';
+      } else if(q.kind === "checks"){
+        body = '<div class="chips">' + q.options.map(function(o){
+          var checked = state.apps.indexOf(o.v) >= 0 ? " checked" : "";
+          return '<label class="chip"><input type="checkbox" name="apps" value="' + o.v + '"' + checked + '>' +
+                 '<span>' + esc(L(o)) + '</span></label>';
+        }).join("") + '</div>';
+      } else {
+        body = '<select name="' + q.id + '">' + q.options.map(function(o){
+          var sel = String(state[q.id]) === o.v ? " selected" : "";
+          return '<option value="' + o.v + '"' + sel + '>' + esc(L(o)) + '</option>';
+        }).join("") + '</select>';
+      }
+
+      return '<div class="q">' + head + help + '<div class="q-body">' + body + '</div></div>';
+    }).join("");
+  }
+
+  function renderPlan(){
+    var host = document.getElementById("plan");
+    if(!plan || !state.done){
+      host.hidden = true;
+      host.innerHTML = "";
+      document.getElementById("empty").hidden = false;
+      return;
+    }
+    document.getElementById("empty").hidden = true;
+    host.hidden = false;
+
+    var p = plan;
+    host.innerHTML =
+      '<h2>' + esc(p.title) + '</h2>' +
+      '<p class="plan-sub">' + esc(p.sub) + '</p>' +
+      '<div class="block"><h3>' + esc(p.labels.summary) + '</h3><p>' + esc(p.summary) + '</p></div>' +
+      '<div class="block"><h3>' + esc(p.labels.steps) + '</h3><ol class="steps">' +
+        p.steps.map(function(s){ return '<li><strong>' + esc(s.title) + '.</strong> ' + esc(s.text) + '</li>'; }).join("") +
+      '</ol></div>' +
+
+      '<div class="block"><div class="facts">' +
+        '<div class="fact"><b>' + esc(p.labels.time) + '</b><i>' + esc(p.time) + '</i></div>' +
+        '<div class="fact"><b>' + esc(p.labels.delivery) + '</b><i>' + esc(p.delivery) + '</i></div>' +
+        '<div class="fact" style="grid-column:1/-1"><b>' + esc(p.labels.price) + '</b><i>' + esc(p.price) + '</i></div>' +
+      '</div></div>' +
+      '<div class="block"><h3>' + esc(p.labels.risks) + '</h3><ul class="risks">' +
+        p.risks.map(function(r){ return '<li>' + esc(r) + '</li>'; }).join("") +
+      '</ul></div>' +
+      '<div class="actions">' +
+        '<button class="btn btn-ghost" type="button" id="copyBtn">' + esc(p.labels.copy) + '</button>' +
+        '<button class="btn btn-ghost" type="button" id="printBtn">' + esc(p.labels.print) + '</button>' +
+      '</div>' +
+      '<p class="plan-cta"><a href="#contact">' + esc(t("buildIt")) + '</a></p>' +
+      '<p class="copied" id="copied" hidden>' + esc(p.labels.copied) + '</p>' +
+      '<p class="note">' + esc(p.labels.note) + '</p>';
+
+    document.getElementById("copyBtn").addEventListener("click", copyPlan);
+    document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+  }
+
+  function planText(){
+    var p = plan, out = [];
+    out.push(p.title);
+    out.push("");
+    out.push(p.labels.summary + ": " + p.summary);
+    out.push("");
+    out.push(p.labels.steps + ":");
+    p.steps.forEach(function(s, i){ out.push((i + 1) + ". " + s.title + ". " + s.text); });
+
+    out.push(p.labels.time + ": " + p.time);
+    out.push(p.labels.delivery + ": " + p.delivery);
+    out.push(p.labels.price + ": " + p.price);
+    out.push("");
+    out.push(p.labels.risks + ":");
+    p.risks.forEach(function(r){ out.push("- " + r); });
+    return out.join("\n");
+  }
+
+  function copyPlan(){
+    var text = planText();
+    var done = function(){
+      var el = document.getElementById("copied");
+      if(el){ el.hidden = false; }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- social links ---------------- */
+  var SOCIAL = {
+    email: "mailto:walid.infowork@gmail.com",
+    linkedin: "https://www.linkedin.com/in/wechtati-walid-5916a3180"
+  };
+  function renderSocial(){
+    document.querySelectorAll("[data-social]").forEach(function(a){
+      var url = SOCIAL[a.getAttribute("data-social")];
+      if(url){ a.setAttribute("href", url); }
+    });
+  }
+
+  /* ---------------- events ---------------- */
+  document.getElementById("questions").addEventListener("change", function(e){
+    var el = e.target;
+    if(el.name === "apps"){
+      state.apps = Array.prototype.slice.call(document.querySelectorAll('input[name="apps"]:checked')).map(function(i){ return i.value; });
+    } else if(el.name === "business"){
+      state.business = el.value;
+    } else if(el.name){
+      state[el.name] = el.value;
+    }
+    if(state.apps.length){ document.getElementById("err").hidden = true; }
+    if(state.done){ plan = buildPlan(); renderPlan(); }
+  });
+
+  document.getElementById("formCard").addEventListener("submit", function(e){
+    e.preventDefault();
+    if(!state.apps.length){
+      document.getElementById("err").hidden = false;
+      document.getElementById("err").scrollIntoView({block:"center", behavior:"smooth"});
+      return;
+    }
+    document.getElementById("err").hidden = true;
+    state.done = true;
+    plan = buildPlan();
+    renderPlan();
+    var card = document.getElementById("resultCard");
+    card.scrollIntoView({block:"start", behavior:"smooth"});
+    card.setAttribute("tabindex", "-1");
+    card.focus({preventScroll:true});
+  });
+
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var next = b.getAttribute("data-lang");
+      if(next === state.lang) return;
+      state.lang = next;
+      renderStatic();
+      renderForm();
+      if(state.done) plan = buildPlan();
+      renderPlan();
+    });
+  });
+
+  renderStatic();
+  renderForm();
+  renderPlan();
+  renderSocial();
+})();
+</script>
+</body>
+</html>
