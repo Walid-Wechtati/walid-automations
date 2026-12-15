@@ -58,3 +58,5 @@ Pushes to `main` deploy automatically once the GitHub repository is connected to
 ## License
 
 All rights reserved. © Walid Wechtati.
+
+Auto-deploy is enabled via the GitHub integration.
